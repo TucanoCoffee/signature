@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator semnătură email Tucano</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html,body{margin:0;background:#fff}</style></head><body>
+<style>
+@font-face{font-family:Agu;src:url(https://tucanocoffee.github.io/signature/assets/agu-medium.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Agu;src:url(https://tucanocoffee.github.io/signature/assets/agu-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Agu;src:url(https://tucanocoffee.github.io/signature/assets/agu-black.woff2) format('woff2');font-weight:900;font-display:swap}
+#tsig{--bg:#ffffff;--ink:#151515;--mut:#5f5b55;--line:#e2ddd5;--card:#faf7f2;--yel:#f7a600;--blue:#2f6fb5;--red:#c62828;--field:#ffffff;
+  color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.6 Agu,system-ui,sans-serif;text-align:left;overflow-x:clip}
+#tsig *{box-sizing:border-box;min-width:0}
+#tsig h1,#tsig h2{font-family:Agu,system-ui,sans-serif;font-weight:900;line-height:1.12;margin:0;letter-spacing:0;text-transform:none}
+#tsig p{margin:0}
+#tsig .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+#tsig button,#tsig input,#tsig select,#tsig textarea{font:inherit;letter-spacing:0}
+#tsig :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#tsig code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){#tsig *,#tsig *::before,#tsig *::after{animation:none!important;transition:none!important}}
+
+#tsig .top{background:#0d0d0d;color:#f6f1e8;padding:26px 0 30px}
+#tsig .top .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#tsig .top .logo{height:72px;width:72px;border-radius:50%}
+#tsig .top .txt{flex:1 1 320px}
+#tsig .top h1{font-size:clamp(30px,4.6vw,46px);color:#fff}
+#tsig .top p{margin:8px 0 0;color:#d9d2c6;max-width:62ch}
+#tsig .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#tsig .steps span{background:#262320;color:#f6f1e8;border-radius:99px;padding:4px 12px;font-size:14px}
+#tsig .steps b{color:var(--yel)}
+#tsig .lang{display:flex;border:1.5px solid #4a453f;border-radius:99px;overflow:hidden;align-self:flex-start}
+#tsig .lang button{min-width:52px;min-height:44px;border:0;background:transparent;color:#d9d2c6;font-weight:700;cursor:pointer}
+#tsig .lang button[aria-pressed=true]{background:var(--yel);color:#141414}
+
+#tsig .tool{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.3fr);gap:28px;padding:28px 0 8px;align-items:start}
+@media(max-width:900px){#tsig .tool{grid-template-columns:minmax(0,1fr)}}
+#tsig .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+#tsig .card h2{font-size:25px;margin-bottom:14px}
+#tsig label{display:block;font-weight:700;margin:14px 0 5px}
+#tsig input[type=text],#tsig input[type=email],#tsig input[type=tel],#tsig select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--field);color:var(--ink);margin:0;box-shadow:none}
+#tsig input:focus,#tsig select:focus{border-color:var(--yel);outline:none;box-shadow:0 0 0 3px rgba(247,166,0,.35)}
+#tsig input.bad{border-color:var(--red)}
+#tsig .phone{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px}
+#tsig .hint{font-size:13px;color:var(--mut);margin-top:4px}
+#tsig .hint b{color:var(--ink)}
+#tsig .err{font-size:13px;color:var(--red);margin-top:4px}
+#tsig .grp{font-weight:700;font-size:14px;color:var(--mut);margin:12px 0 6px}
+#tsig .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+#tsig .icons label{margin:0;font-weight:400;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 4px 6px;text-align:center;cursor:pointer;min-height:84px;position:relative}
+#tsig .icons input{position:absolute;opacity:0;pointer-events:none}
+#tsig .icons img{height:40px;width:auto;max-width:60px;object-fit:contain;display:block;margin:0 auto 4px}
+#tsig .icons small{display:block;font-size:11px;line-height:1.2;color:#555}
+#tsig .icons label:has(input:checked){border-color:var(--yel);box-shadow:0 0 0 3px rgba(247,166,0,.45)}
+#tsig .icons label:has(input:focus-visible){outline:3px solid var(--blue)}
+#tsig .go{margin-top:20px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--yel);color:#141414;font-family:Agu,sans-serif;font-weight:900;font-size:19px;cursor:pointer}
+#tsig .go:hover{filter:brightness(1.05)}
+#tsig .prev{background:#fff;color:#222;border-radius:12px;border:1px solid var(--line);padding:6px 16px 10px;overflow-x:hidden}
+#tsig .prev img{max-width:none}
+#tsig .prev img[src*="banner_tucano"]{width:100%!important;max-width:700px;height:auto!important}
+#tsig .cap{font-size:13px;color:var(--mut);margin:6px 0 18px}
+#tsig .codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#tsig .codehead h2{margin:0}
+#tsig .copy{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+#tsig .copy:disabled{opacity:.35;cursor:not-allowed}
+#tsig textarea{width:100%;height:170px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.45 ui-monospace,Consolas,monospace;background:var(--field);color:var(--ink);resize:vertical}
+#tsig .status{font-size:14px;margin-top:8px;min-height:22px;color:var(--mut)}
+#tsig .status.ok{color:#1e7a3a;font-weight:700}
+
+#tsig .how{padding:30px 0 10px}
+#tsig .how h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+#tsig .how .lead{color:var(--mut);margin:0 0 18px}
+#tsig .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:820px){#tsig .shots{grid-template-columns:minmax(0,1fr)}}
+#tsig .shots ol{margin:0 0 12px;padding-left:22px}
+#tsig .shots li{margin-bottom:6px}
+#tsig .shots img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+#tsig figure{margin:0}
+#tsig figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+#tsig .tip{border-left:4px solid var(--yel);background:var(--card);padding:12px 16px;border-radius:0 10px 10px 0;margin:22px 0 0}
+
+#tsig .faq{padding:26px 0 48px}
+#tsig .faq h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+#tsig details{border-top:1px solid var(--line);padding:12px 0}
+#tsig details:last-of-type{border-bottom:1px solid var(--line)}
+#tsig summary{font-weight:700;cursor:pointer;min-height:28px}
+#tsig details p{margin:8px 0 0;color:var(--mut);max-width:75ch}
+#tsig .foot{background:#0d0d0d;color:#bdb6aa;font-size:14px;padding:16px 0}
+</style>
+
+<div id="tsig">
+<header class="top"><div class="wrap">
+  <img class="logo" id="toplogo" alt="Tucano Coffee">
+  <div class="txt">
+    <h1 data-i18n="h1">Semnătura ta de email</h1>
+    <p data-i18n="intro">Completează datele, apasă „Generează codul semnăturii”, copiază codul și lipește-l în Kerio. Durează cam 3 minute.</p>
+    <div class="steps"><span data-i18n="s1"><b>1</b> Datele tale</span><span data-i18n="s2"><b>2</b> Copiază codul</span><span data-i18n="s3"><b>3</b> Lipește în Kerio</span></div>
+  </div>
+  <div class="lang" role="group" aria-label="Limba / Language"><button type="button" data-l="ro">RO</button><button type="button" data-l="en">EN</button></div>
+</div></header>
+
+<main class="wrap">
+<section class="tool">
+  <form class="card" id="tsig-f" novalidate>
+    <h2 data-i18n="h-data">1. Datele tale</h2>
+    <label for="tsig-nume" data-i18n="l-nume">Nume și prenume</label>
+    <input type="text" id="tsig-nume" autocomplete="name" placeholder="Ion Popescu" data-i18n-ph="p-nume">
+    <div class="err" id="tsig-e-nume"></div>
+    <label for="tsig-functia" data-i18n="l-functia">Funcția</label>
+    <input type="text" id="tsig-functia" placeholder="Manager vânzări" data-i18n-ph="p-functia">
+    <div class="err" id="tsig-e-functia"></div>
+    <label for="tsig-tel" data-i18n="l-tel">Telefon</label>
+    <div class="phone">
+      <select id="tsig-tara" aria-label="Codul țării"></select>
+      <input type="tel" id="tsig-tel" inputmode="numeric" autocomplete="tel-national">
+    </div>
+    <div class="hint" id="tsig-h-tel"></div>
+    <div class="err" id="tsig-e-tel"></div>
+    <label for="tsig-email">Email</label>
+    <input type="email" id="tsig-email" autocomplete="email" placeholder="i.popescu@tucanocoffee.com">
+    <div class="err" id="tsig-e-email"></div>
+    <label id="tsig-lbl-icon" data-i18n="l-icon">Iconița de lângă nume</label>
+    <div id="tsig-icons" role="radiogroup" aria-labelledby="tsig-lbl-icon"></div>
+    <button class="go" type="submit" data-i18n="go">Generează codul semnăturii</button>
+  </form>
+
+  <div class="card">
+    <h2 data-i18n="h-prev">Așa va arăta</h2>
+    <div class="prev" id="tsig-prev"></div>
+    <p class="cap" data-i18n="cap">Previzualizarea semnăturii.</p>
+    <div class="codehead"><h2 data-i18n="h-code">2. Copiază codul</h2><button class="copy" id="tsig-copy" type="button" disabled data-i18n="copy">Copiază codul</button></div>
+    <textarea id="tsig-code" readonly placeholder="Codul apare aici după ce apeși „Generează codul semnăturii”." data-i18n-ph="p-code" aria-label="Cod"></textarea>
+    <div class="status" id="tsig-status" role="status"></div>
+  </div>
+</section>
+</main>
+
+<section class="how"><div class="wrap">
+  <h2 data-i18n="h-kerio">3. Lipește codul în Kerio</h2>
+  <p class="lead" data-i18n="k-path">Kerio Connect (webmail) → <b>Settings / Setări</b> din dreapta sus → <b>Email</b> → secțiunea <b>Signature / Semnătură</b>.</p>
+  <div class="shots">
+    <div>
+      <ol>
+        <li data-i18n="k1">Apasă butonul <b>&lt;/&gt;</b> din bara semnăturii (marcat cu roșu).</li>
+        <li data-i18n="k2">Șterge <b>tot</b> codul vechi din fereastră.</li>
+        <li data-i18n="k3">Lipește codul copiat (Ctrl+V / Cmd+V).</li>
+      </ol>
+      <figure><img id="tsig-shot1" alt="Kerio – </>"><figcaption data-i18n="fc1">Codul lipit în câmpul de editare.</figcaption></figure>
+    </div>
+    <div>
+      <ol start="4">
+        <li data-i18n="k4">Apasă din nou <b>&lt;/&gt;</b> – vezi semnătura cu logo, iconiță și banner.</li>
+        <li data-i18n="k5">Apasă <b>Save / Salvează</b> jos pe pagină.</li>
+        <li data-i18n="k6">Trimite-ți un email de test și verifică datele.</li>
+      </ol>
+      <figure><img id="tsig-shot2" alt="Kerio"><figcaption data-i18n="fc2">Unde apare semnătura în setări (exemplu).</figcaption></figure>
+    </div>
+  </div>
+  <p class="tip" data-i18n="tip"><b>Ai greșit ceva?</b> Corectează aici, apasă din nou „Generează codul semnăturii” și înlocuiește codul din Kerio cu cel nou.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2 data-i18n="h-faq">Probleme frecvente</h2>
+  <details><summary data-i18n="q1">Nu văd imaginile în Kerio</summary><p data-i18n="a1">În Settings → Email, la secțiunea Reading, bifează <b>Display images from other websites</b> (Afișează imaginile de pe alte site-uri) și salvează.</p></details>
+  <details><summary data-i18n="q2">Destinatarul nu vede imaginile</summary><p data-i18n="a2">Unele programe (de ex. Outlook) blochează implicit imaginile externe. Destinatarul apasă „Descarcă imaginile” / „Download pictures”. E normal și nu ține de semnătura ta.</p></details>
+  <details><summary data-i18n="q3">Butonul „Copiază codul” nu merge</summary><p data-i18n="a3">Dă click în caseta cu cod, apasă Ctrl+A apoi Ctrl+C (pe Mac: Cmd+A, Cmd+C).</p></details>
+  <details><summary data-i18n="q4">Folosesc Outlook pe calculator, nu webmail</summary><p data-i18n="a4">Semnătura din Kerio webmail apare doar când scrii din webmail. Pentru Outlook: copiază semnătura din previzualizarea de pe această pagină (selectează-o cu mouse-ul, Ctrl+C) și lipește-o în Outlook → File → Options → Mail → Signatures.</p></details>
+  <p style="margin-top:18px" data-i18n="contact">Întrebări: scrie departamentului de marketing.</p>
+</div></section>
+<div class="foot"><div class="wrap">Tucano Coffee · Love. Peace. Coffee.</div></div>
+</div>
+
+<script>
+/* =====================================================================
+   LISTA ICONIȚELOR / ICON LIST
+   Ca să adaugi o iconiță nouă:
+   1. Urc-o pe GitHub în folderul collection/<grupă>/ (de ex. collection/tucano/).
+      Recomandat: maxim 120 px pe latura mare, fundal transparent (PNG).
+   2. Adaugă aici un rând nou, în formatul:
+        ['grupă/nume_fisier.png', 'Denumire în română', 'Name in English'],
+      Numele trebuie să fie EXACT ca pe GitHub (litere mari/mici contează).
+   3. Salvează și publică pagina.
+   Grupele apar pe pagină în ordinea în care apar aici. Primul rând = iconița implicită.
+   Grupă nouă (folder nou)? Adaug-o și în GRUPE, cu denumirea în română și engleză.
+   ===================================================================== */
+var TSIG_GRUPE = {
+  'tucano':    ['Tucano', 'Tucano'],
+  'christmas': ['Crăciun', 'Christmas']
+};
+var TSIG_ICONS = [
+  ['tucano/love.png', 'Inimă', 'Heart'],
+  ['tucano/mug.png', 'Ceașcă', 'Cup'],
+  ['tucano/coffee.png', 'Bob de cafea', 'Coffee bean'],
+  ['tucano/peace.png', 'Peace', 'Peace'],
+  ['tucano/specialty.png', 'Specialty', 'Specialty'],
+  ['tucano/roaster.png', 'Prăjitor', 'Roaster'],
+  ['tucano/flavor_wheel.png', 'Roata aromelor', 'Flavor wheel'],
+  ['tucano/rate.png', 'Zâmbet', 'Smile'],
+  ['tucano/bicycle.png', 'Bicicletă', 'Bicycle'],
+  ['tucano/van.png', 'Dubiță', 'Van'],
+  ['christmas/christmas_tree.png', 'Brad', 'Christmas tree'],
+  ['christmas/star.png', 'Stea', 'Star'],
+  ['christmas/bell.png', 'Clopoțel', 'Bell'],
+  ['christmas/christmas_wreath.png', 'Coroniță', 'Wreath'],
+  ['christmas/gift_box.png', 'Cadou', 'Gift'],
+  ['christmas/gingerbread_man.png', 'Turtă dulce', 'Gingerbread man'],
+  ['christmas/globe.png', 'Glob', 'Bauble'],
+  ['christmas/snow_globe.png', 'Glob cu zăpadă', 'Snow globe'],
+  ['christmas/snowflake.png', 'Fulg de nea', 'Snowflake'],
+  ['christmas/snowman.png', 'Om de zăpadă', 'Snowman'],
+  ['christmas/sock.png', 'Ciorap', 'Stocking'],
+  ['christmas/gloves.png', 'Mănuși', 'Mittens'],
+  ['christmas/hot_chocolate.png', 'Ciocolată caldă', 'Hot chocolate'],
+  ['christmas/sleigh.png', 'Sanie', 'Sleigh'],
+  ['christmas/van.png', 'Dubiță de Crăciun', 'Christmas van']
+];
+</script>
+<script>
+{
+const BASE = 'https://tucanocoffee.github.io/signature/';
+const EMB = {};               /* imagini incluse (doar în varianta Claude) */
+const SRC = p => EMB[p] || (BASE + (p.startsWith('assets/') || !p.includes('/') ? '' : 'collection/') + p);
+const $ = id => document.getElementById('tsig-' + id);
+const root = document.getElementById('tsig');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clean = s => s.replace(/\s+/g,' ').trim();
+const ICONS = (window.TSIG_ICONS || []).filter(r => Array.isArray(r) && r[0]);
+const GRUPE = window.TSIG_GRUPE || {};
+
+document.getElementById('toplogo').src = SRC('logo_tucano.png');
+$('shot1').src = SRC('assets/kerio_cod.jpg');
+$('shot2').src = SRC('assets/kerio_vizualizare.jpg');
+
+/* dimensiunile reale ale iconițelor, pentru width/height corecte în email */
+const DIM = {};
+function dims(p){
+  if (DIM[p]) return Promise.resolve(DIM[p]);
+  return new Promise(res => { const im = new Image(); im.onload = () => res(DIM[p] = [im.naturalWidth, im.naturalHeight]); im.onerror = () => res([48,48]); im.src = SRC(p); });
+}
+function fit(d, box){ const k = box / Math.max(d[0], d[1]); return [Math.max(1,Math.round(d[0]*k)), Math.max(1,Math.round(d[1]*k))]; }
+
+const EN = {
+ h1:'Your email signature',
+ intro:'Fill in your details, click “Generate signature code”, copy the code and paste it into Kerio. It takes about 3 minutes.',
+ s1:'<b>1</b> Your details', s2:'<b>2</b> Copy the code', s3:'<b>3</b> Paste into Kerio',
+ 'h-data':'1. Your details', 'l-nume':'Full name', 'p-nume':'John Smith', 'l-functia':'Job title', 'p-functia':'Sales Manager',
+ 'l-tel':'Phone', 'l-icon':'Icon next to your name', go:'Generate signature code',
+ 'h-prev':'Preview', cap:'Signature preview.', 'h-code':'2. Copy the code', copy:'Copy code',
+ 'p-code':'The code appears here after you click “Generate signature code”.',
+ 'h-kerio':'3. Paste the code into Kerio',
+ 'k-path':'Kerio Connect (webmail) → <b>Settings</b> (top right) → <b>Email</b> → <b>Signature</b> section.',
+ k1:'Click the <b>&lt;/&gt;</b> button in the signature toolbar (marked in red).',
+ k2:'Delete <b>all</b> the old code in the box.', k3:'Paste the copied code (Ctrl+V / Cmd+V).',
+ fc1:'The code pasted into the editing box.',
+ k4:'Click <b>&lt;/&gt;</b> again – you will see the signature with logo, icon and banner.',
+ k5:'Click <b>Save</b> at the bottom of the page.', k6:'Send yourself a test email and check your details.',
+ fc2:'Where the signature appears in the settings (example).',
+ tip:'<b>Made a mistake?</b> Correct it here, click “Generate signature code” again and replace the code in Kerio with the new one.',
+ 'h-faq':'Common problems',
+ q1:'I can’t see the images in Kerio', a1:'In Settings → Email, in the Reading section, tick <b>Display images from other websites</b> and save.',
+ q2:'The recipient can’t see the images', a2:'Some email programs (e.g. Outlook) block external images by default. The recipient clicks “Download pictures”. This is normal and has nothing to do with your signature.',
+ q3:'The “Copy code” button doesn’t work', a3:'Click inside the code box, press Ctrl+A and then Ctrl+C (on Mac: Cmd+A, Cmd+C).',
+ q4:'I use Outlook on my computer, not webmail', a4:'The Kerio webmail signature only appears when you write from webmail. For Outlook: copy the signature from the preview on this page (select it with the mouse, Ctrl+C) and paste it into Outlook → File → Options → Mail → Signatures.',
+ contact:'Questions? Contact the marketing department.'
+};
+const RT = {
+ ro:{countries:['Moldova','România','Germania','Kârgâzstan','Emiratele Arabe Unite'], cc:'Codul țării',
+   telHint:'Scrie numărul fără codul țării. Zero de la început îl scoatem automat.', inSig:'În semnătură:',
+   phName:'Nume Prenume', phFunc:'Funcția',
+   eNume:'Scrie numele și prenumele.', eFunc:'Scrie funcția.', eTel:'Scrie numărul de telefon.',
+   eTelLen:(c,n)=>`Numărul pentru ${c} trebuie să aibă ${n} cifre (fără codul țării).`,
+   eMail:'Scrie adresa de email.', eMailBad:'Adresa de email nu pare corectă.',
+   fix:'Completează câmpurile marcate cu roșu.', ready:'Codul e gata. Apasă „Copiază codul”.',
+   copied:'Copiat! Acum lipește-l în Kerio (pasul 3).', changed:'Ai modificat datele – apasă din nou „Generează codul semnăturii”.'},
+ en:{countries:['Moldova','Romania','Germany','Kyrgyzstan','United Arab Emirates'], cc:'Country code',
+   telHint:'Enter the number without the country code. A leading zero is removed automatically.', inSig:'In the signature:',
+   phName:'Full Name', phFunc:'Job title',
+   eNume:'Enter your full name.', eFunc:'Enter your job title.', eTel:'Enter your phone number.',
+   eTelLen:(c,n)=>`A number for ${c} must have ${n} digits (without the country code).`,
+   eMail:'Enter your email address.', eMailBad:'This email address doesn’t look right.',
+   fix:'Please fill in the fields marked in red.', ready:'The code is ready. Click “Copy code”.',
+   copied:'Copied! Now paste it into Kerio (step 3).', changed:'You changed your details – click “Generate signature code” again.'}
+};
+let LANG = '';
+try{ LANG = localStorage.getItem('tucano-lang') || ''; }catch(e){}
+if(LANG!=='ro' && LANG!=='en') LANG = /^(ro|mo)\b/i.test(navigator.language||'') ? 'ro' : 'en';
+const L = () => RT[LANG];
+
+/* telefon */
+const TARI = [['Moldova','373',[2,3,3]],['România','40',[3,3,3]],['Germania','49',[3,4,4],[9,12]],
+  ['Kârgâzstan','996',[3,3,3]],['Emiratele Arabe Unite','971',[2,3,4],[8,9]]];
+const tara = () => TARI[+$('tara').value] || TARI[0];
+const digits = () => $('tel').value.replace(/\D/g,'').replace(/^0+/,'');
+function groups(d, g){ const out=[]; let i=0; for(const n of g){ if(i>=d.length) break; out.push(d.slice(i,i+n)); i+=n; } if(i<d.length) out[out.length-1]+=d.slice(i); return out.join(' '); }
+function telInfo(){ const t=tara(), d=digits(), need=t[2].reduce((a,b)=>a+b,0), [mn,mx]=t[3]||[need,need];
+  return {d, ok:d.length>=mn && d.length<=mx, need:mn===mx?`${mn}`:`${mn}–${mx}`, full: d?`+${t[1]} ${groups(d,t[2])}`:''}; }
+function showTel(){ const i=telInfo(); $('h-tel').innerHTML = i.d ? `${L().inSig} <b>${esc(i.full)}</b>` : L().telHint; }
+
+/* iconițe, pe grupe */
+const order = []; ICONS.forEach(r => { const g = r[0].split('/')[0]; if(!order.includes(g)) order.push(g); });
+$('icons').innerHTML = order.map(g => `<div class="grp" data-g="${esc(g)}"></div><div class="icons">` +
+  ICONS.map((r,i)=>[r,i]).filter(([r])=>r[0].split('/')[0]===g).map(([r,i]) =>
+   `<label title="${esc(r[0])}"><input type="radio" name="tsig-icon" value="${esc(r[0])}"${i===0?' checked':''}><img src="${esc(SRC(r[0]))}" alt="" onerror="this.style.visibility='hidden'"><small data-i="${i}"></small></label>`).join('') + '</div>').join('');
+
+/* codul semnăturii (email) */
+function build(v, w, h){
+  const F = 'font-family: Tahoma, Verdana, sans-serif;';
+  const ico = (src, alt) => `<img src="${BASE}${src}" width="16" height="16" alt="${alt}" style="display: block; border: 0; width: 16px; height: 16px;">`;
+  const row = (src, alt, html) => `<tr><td width="24" style="padding: 3px 8px 3px 0; vertical-align: middle;">${ico(src, alt)}</td><td style="${F} font-size: 13px; color: #222222; vertical-align: middle;">${html}</td></tr>`;
+  return `<br><br><table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
+    `<td width="90" align="center" style="vertical-align: middle;"><img src="${BASE}logo_tucano.png" width="70" height="70" alt="Tucano Coffee" style="display: block; border: 0; width: 70px; height: 70px;"></td>` +
+    `<td width="16"></td><td style="vertical-align: middle;"><i style="font-size: 16px;">Love. Peace. Coffee.</i></td></tr></tbody></table><br>` +
+    `<table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
+    `<td width="90" align="center" style="vertical-align: top; padding-top: 2px;"><img src="${BASE}collection/${esc(v.icon)}" width="${w}" height="${h}" alt="Tucano Coffee" style="display: block; border: 0; width: ${w}px; height: ${h}px;"></td>` +
+    `<td width="16"></td><td style="vertical-align: top;">` +
+    `<div style="font-size: 16px; color: #111111;">${esc(v.nume)}</div>` +
+    `<div style="font-size: 11px; color: #555555; padding-bottom: 10px;">${esc(v.functia)}</div>` +
+    `<table cellpadding="0" cellspacing="0" border="0"><tbody>` +
+    row('phone.png', 'Tel', esc(v.tel)) +
+    row('email.png', 'Email', `<a href="mailto:${esc(v.email)}" style="color: #1a5fb4;">${esc(v.email)}</a>`) +
+    row('web.png', 'Web', `<a href="https://www.tucanocoffee.com" style="color: rgb(0, 161, 225);">www.tucanocoffee.com</a>`) +
+    `</tbody></table></td></tr></tbody></table><br>` +
+    `<table cellpadding="0" cellspacing="0" border="0"><tbody><tr><td><img src="${BASE}banner_tucano.jpg" alt="Tucano Coffee" width="700" height="162" border="0" style="display: block; border: 0; width: 700px; max-width: 100%; height: auto;"></td></tr></tbody></table><br>`;
+}
+function values(){
+  return {nume:clean($('nume').value), functia:clean($('functia').value), tel:telInfo().full, telD:digits(), tara:+$('tara').value,
+    email:$('email').value.replace(/\s/g,'').toLowerCase(), icon:(root.querySelector('input[name=tsig-icon]:checked')||{}).value||(ICONS[0]||[''])[0]};
+}
+let pv = 0;
+async function preview(){
+  const n = ++pv, v = values();
+  const t = tara(), need = t[2].reduce((a,b)=>a+b,0);
+  const shown = {...v, nume:v.nume||L().phName, functia:v.functia||L().phFunc, tel:v.tel||('+'+t[1]+' '+groups('X'.repeat(need),t[2])), email:v.email||'nume@tucanocoffee.com'};
+  const [w,h] = fit(await dims(v.icon), 90);
+  if(n !== pv) return;
+  let html = build(shown, w, h).replace(/^(<br>)+/,'');
+  if(Object.keys(EMB).length) html = html.replace(/src="https:\/\/tucanocoffee\.github\.io\/signature\/(?:collection\/)?([^"]+)"/g, (m,p) => `src="${SRC(p)}"`);
+  $('prev').innerHTML = html;
+  try{ localStorage.setItem('tucano-semnatura-v2', JSON.stringify({...v, tel:v.telD})); }catch(e){}
+}
+function check(v){
+  const errs = {nume:v.nume?'':L().eNume, functia:v.functia?'':L().eFunc,
+    tel:!v.telD?L().eTel:(telInfo().ok?'':L().eTelLen(L().countries[+$('tara').value]||'',telInfo().need)),
+    email:!v.email?L().eMail:(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v.email)?'':L().eMailBad)};
+  for(const k in errs){ $('e-'+k).textContent = errs[k]; $(k).classList.toggle('bad',!!errs[k]); }
+  const first = Object.keys(errs).find(k=>errs[k]); if(first) $(first).focus();
+  return !first;
+}
+
+/* limba */
+const RO = {};
+root.querySelectorAll('[data-i18n]').forEach(el=>RO[el.dataset.i18n]=el.innerHTML);
+root.querySelectorAll('[data-i18n-ph]').forEach(el=>RO[el.dataset.i18nPh]=el.placeholder);
+function applyLang(){
+  const D = LANG==='en' ? EN : RO;
+  root.setAttribute('lang', LANG);
+  root.querySelectorAll('[data-i18n]').forEach(el=>{ const x=D[el.dataset.i18n]; if(x!=null) el.innerHTML=x; });
+  root.querySelectorAll('[data-i18n-ph]').forEach(el=>{ const x=D[el.dataset.i18nPh]; if(x!=null) el.placeholder=x; });
+  root.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===LANG));
+  const sel=$('tara'), cur=sel.value||'0';
+  sel.innerHTML = TARI.map(([n,c],i)=>`<option value="${i}">${L().countries[i]} +${c}</option>`).join('');
+  sel.value=cur; sel.setAttribute('aria-label', L().cc);
+  root.querySelectorAll('#tsig-icons small').forEach(sm=>{ const r=ICONS[+sm.dataset.i]; sm.textContent = r[LANG==='en'?2:1] || r[1] || ''; });
+  root.querySelectorAll('#tsig-icons .grp').forEach(el=>{ const g=GRUPE[el.dataset.g]; el.textContent = g ? g[LANG==='en'?1:0] : el.dataset.g; });
+  for(const k of ['nume','functia','tel','email']){ $('e-'+k).textContent=''; $(k).classList.remove('bad'); }
+  $('status').textContent=''; $('status').className='status';
+  showTel(); preview();
+}
+root.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{ LANG=b.dataset.l; try{localStorage.setItem('tucano-lang',LANG)}catch(e){} applyLang(); }));
+
+/* evenimente */
+$('tel').addEventListener('input', e=>{ const el=e.target; if(el.selectionStart===el.value.length) el.value = groups(digits(), tara()[2]); showTel(); });
+$('tara').addEventListener('change', ()=>{ $('tel').value = groups(digits(), tara()[2]); $('tel').placeholder = groups('X'.repeat(tara()[2].reduce((a,b)=>a+b,0)), tara()[2]); showTel(); preview(); });
+$('f').addEventListener('input', ()=>{ preview(); if($('code').value){ $('code').value=''; $('copy').disabled=true; $('status').className='status'; $('status').textContent=L().changed; } });
+$('f').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const v = values();
+  if(!check(v)){ $('status').className='status'; $('status').textContent=L().fix; return; }
+  const [w,h] = fit(await dims(v.icon), 90);
+  $('code').value = build(v, w, h);
+  $('copy').disabled = false;
+  $('status').className='status ok'; $('status').textContent=L().ready;
+  $('code').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('copy').addEventListener('click', async ()=>{
+  const t = $('code');
+  try{ await navigator.clipboard.writeText(t.value); }
+  catch(e){ t.focus(); t.select(); try{ document.execCommand('copy'); }catch(_){} }
+  $('status').className='status ok'; $('status').textContent=L().copied;
+});
+
+/* date salvate */
+try{
+  const s = JSON.parse(localStorage.getItem('tucano-semnatura-v2')||'null');
+  if(s){ $('nume').value=s.nume||''; $('functia').value=s.functia||''; $('email').value=s.email||'';
+    if(Number.isInteger(s.tara)&&TARI[s.tara]) $('tara').value=s.tara;
+    $('tel').value=String(s.tel||'');
+    const r=[...root.querySelectorAll('input[name=tsig-icon]')].find(x=>x.value===s.icon); if(r) r.checked=true; }
+}catch(e){}
+$('tara').innerHTML = TARI.map(([n,c],i)=>`<option value="${i}">${n} +${c}</option>`).join('');
+try{ const s = JSON.parse(localStorage.getItem('tucano-semnatura-v2')||'null'); if(s && Number.isInteger(s.tara) && TARI[s.tara]) $('tara').value=s.tara; }catch(e){}
+$('tel').value = groups(digits(), tara()[2]);
+$('tel').placeholder = groups('X'.repeat(tara()[2].reduce((a,b)=>a+b,0)), tara()[2]);
+applyLang();
+}
+</script>
+
+</body></html>
