@@ -306,10 +306,10 @@ function build(v, w, h){
   const ico = (src, alt) => `<img src="${BASE}${src}" width="16" height="16" alt="${alt}" style="display: block; border: 0; width: 16px; height: 16px;">`;
   const row = (src, alt, html) => `<tr><td width="24" style="padding: 3px 8px 3px 0; vertical-align: middle;">${ico(src, alt)}</td><td style="${F} font-size: 13px; color: #222222; vertical-align: middle;">${html}</td></tr>`;
   return `<br><br><table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
-    `<td width="90" align="center" style="vertical-align: middle;"><img src="${BASE}logo_tucano.png" width="70" height="70" alt="Tucano Coffee" style="display: block; border: 0; width: 70px; height: 70px;"></td>` +
+    `<td width="90" align="center" style="vertical-align: middle;"><img src="${BASE}logo_tucano.png" width="90" height="90" alt="Tucano Coffee" style="display: block; border: 0; width: 90px; height: 90px;"></td>` +
     `<td width="16"></td><td style="vertical-align: middle;"><i style="font-size: 16px;">Love. Peace. Coffee.</i></td></tr></tbody></table><br>` +
     `<table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
-    `<td width="90" align="center" style="vertical-align: top; padding-top: 2px;"><img src="${BASE}collection/${esc(v.icon)}" width="${w}" height="${h}" alt="Tucano Coffee" style="display: block; border: 0; width: ${w}px; height: ${h}px;"></td>` +
+    `<td width="90" align="center" style="vertical-align: middle;"><img src="${BASE}collection/${esc(v.icon)}" width="${w}" height="${h}" alt="Tucano Coffee" style="display: block; border: 0; width: ${w}px; height: ${h}px;"></td>` +
     `<td width="16"></td><td style="vertical-align: top;">` +
     `<div style="font-size: 16px; color: #111111;">${esc(v.nume)}</div>` +
     `<div style="font-size: 11px; color: #555555; padding-bottom: 10px;">${esc(v.functia)}</div>` +
