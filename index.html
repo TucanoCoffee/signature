@@ -306,10 +306,13 @@ function build(v, w, h){
   const F = 'font-family: Tahoma, Verdana, sans-serif;';
   const ico = (src, alt) => `<img src="${BASE}${src}" width="16" height="16" alt="${alt}" style="display: block; border: 0; width: 16px; height: 16px;">`;
   const row = (src, alt, html) => `<tr><td width="24" style="padding: 3px 8px 3px 0; vertical-align: middle;">${ico(src, alt)}</td><td style="${F} font-size: 13px; color: #222222; vertical-align: middle;">${html}</td></tr>`;
-  return `<br><br><br><table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
+  const SP = `<tr><td style="${F} font-size: 13px; line-height: 18px;">&nbsp;</td></tr>`;
+  return `<table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody>` +
+    `<tr><td style="${F} font-size: 13px; line-height: 18px;">&nbsp;<br>&nbsp;<br>&nbsp;</td></tr>` +
+    `<tr><td><table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
     `<td width="90" align="center" style="vertical-align: middle;"><img src="${BASE}logo_tucano.png" width="90" height="90" alt="Tucano Coffee" style="display: block; border: 0; width: 90px; height: 90px;"></td>` +
-    `<td width="16"></td><td style="vertical-align: middle;"><i style="font-size: 16px;">Love. Peace. Coffee.</i></td></tr></tbody></table><br>` +
-    `<table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
+    `<td width="16"></td><td style="vertical-align: middle;"><i style="font-size: 16px;">Love. Peace. Coffee.</i></td></tr></tbody></table></td></tr>` + SP +
+    `<tr><td><table cellpadding="0" cellspacing="0" border="0" style="${F} color: #222222;"><tbody><tr>` +
     `<td width="90" align="center" style="vertical-align: middle;"><img src="${BASE}collection/${esc(v.icon)}" width="${w}" height="${h}" alt="Tucano Coffee" style="display: block; border: 0; width: ${w}px; height: ${h}px;"></td>` +
     `<td width="16"></td><td style="vertical-align: top;">` +
     `<div style="font-size: 16px; color: #111111;">${esc(v.nume)}</div>` +
@@ -318,8 +321,9 @@ function build(v, w, h){
     row('phone.png', 'Tel', esc(v.tel)) +
     row('email.png', 'Email', `<a href="mailto:${esc(v.email)}" style="color: #1a5fb4;">${esc(v.email)}</a>`) +
     row('web.png', 'Web', `<a href="https://www.tucanocoffee.com" style="color: rgb(0, 161, 225);">www.tucanocoffee.com</a>`) +
-    `</tbody></table></td></tr></tbody></table><br>` +
-    `<table cellpadding="0" cellspacing="0" border="0"><tbody><tr><td><img src="${BASE}banner_tucano.jpg" alt="Tucano Coffee" width="700" height="162" border="0" style="display: block; border: 0; width: 700px; max-width: 100%; height: auto;"></td></tr></tbody></table><br>`;
+    `</tbody></table></td></tr></tbody></table></td></tr>` + SP +
+    `<tr><td><img src="${BASE}banner_tucano.jpg" alt="Tucano Coffee" width="700" height="162" border="0" style="display: block; border: 0; width: 700px; max-width: 100%; height: auto;"></td></tr>` +
+    `</tbody></table>`;
 }
 function values(){
   return {nume:clean($('nume').value), functia:clean($('functia').value), tel:telInfo().full, telD:digits(), tara:+$('tara').value,
@@ -382,17 +386,18 @@ $('f').addEventListener('submit', async e=>{
   $('code').scrollIntoView({behavior:'smooth',block:'center'});
 });
 $('copysig').addEventListener('click', async ()=>{
-  /* copiază semnătura ca la Ctrl+C, dar fără stilurile paginii: exact HTML-ul semnăturii */
+  /* copiază semnătura exact ca la selectare + Ctrl+C (într-un container fără stilurile paginii) */
   const v = values(), st = $('sigstatus');
   if(!check(v)){ st.className='status'; st.textContent=L().fix; return; }
   const [w,h] = fit(await dims(v.icon), 90);
-  const html = build(v, w, h);
-  const plain = ['', '', '', 'Love. Peace. Coffee.', '', v.nume, v.functia, v.tel, v.email, 'www.tucanocoffee.com'].join('\r\n');
-  let done = false;
-  const onCopy = e => { e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', plain); e.preventDefault(); done = true; };
-  document.addEventListener('copy', onCopy, true);
-  let ok = false; try{ ok = document.execCommand('copy') && done; }catch(e){}
-  document.removeEventListener('copy', onCopy, true);
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:-10000px;top:0;background:#ffffff';
+  box.innerHTML = build(v, w, h);
+  document.body.appendChild(box);
+  const sel = window.getSelection(), r = document.createRange();
+  r.selectNodeContents(box); sel.removeAllRanges(); sel.addRange(r);
+  let ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+  sel.removeAllRanges(); box.remove();
   st.className = ok ? 'status ok' : 'status'; st.textContent = ok ? L().sigCopied : L().sigFail;
 });
 $('copy').addEventListener('click', async ()=>{
