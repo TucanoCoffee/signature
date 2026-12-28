@@ -9,7 +9,7 @@
 @font-face{font-family:Agu;src:url(https://tucanocoffee.github.io/signature/assets/agu-black.woff2) format('woff2');font-weight:900;font-display:swap}
 #tsig{--bg:#ffffff;--ink:#151515;--mut:#5f5b55;--line:#e2ddd5;--card:#faf7f2;--yel:#f7a600;--blue:#2f6fb5;--red:#c62828;--field:#ffffff;
   color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.6 Agu,system-ui,sans-serif;text-align:left;overflow-x:clip}
-#tsig *{box-sizing:border-box;min-width:0}
+#tsig *:not(.prev *){box-sizing:border-box;min-width:0}
 #tsig h1,#tsig h2{font-family:Agu,system-ui,sans-serif;font-weight:900;line-height:1.12;margin:0;letter-spacing:0;text-transform:none}
 #tsig p{margin:0}
 #tsig .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -270,7 +270,7 @@ const RT = {
    eTelLen:(c,n)=>`Numărul pentru ${c} trebuie să aibă ${n} cifre (fără codul țării).`,
    eMail:'Scrie adresa de email.', eMailBad:'Adresa de email nu pare corectă.',
    fix:'Completează câmpurile marcate cu roșu.', ready:'Codul e gata. Apasă „Copiază codul”.',
-   copied:'Copiat! Acum lipește-l în Kerio (pasul 3).', sigCopied:'Semnătura e copiată. Lipește-o cu Ctrl+V în câmpul de semnătură din Kerio (fără butonul </>) sau în Outlook → File → Options → Mail → Signatures.', sigFail:'Nu s-a putut copia automat. Selectează semnătura din previzualizare cu mouse-ul și apasă Ctrl+C.', changed:'Ai modificat datele – apasă din nou „Generează codul semnăturii”.'},
+   copied:'Copiat! Acum lipește-l în Kerio (pasul 3).', sigCopied:'Semnătura e copiată. Lipește-o cu Ctrl+V în câmpul de semnătură din Kerio (fără butonul </>) sau în Outlook → File → Options → Mail → Signatures.', sigFail:'Nu s-a putut copia automat. Selectează semnătura din previzualizare cu mouse-ul și apasă Ctrl+C.', sigSelect:'Semnătura e selectată – apasă acum Ctrl+C (pe Mac: Cmd+C).', changed:'Ai modificat datele – apasă din nou „Generează codul semnăturii”.'},
  en:{countries:['Moldova','Romania','Germany','Kyrgyzstan','United Arab Emirates'], cc:'Country code',
    telHint:'Enter the number without the country code. A leading zero is removed automatically.', inSig:'In the signature:',
    phName:'Full Name', phFunc:'Job title',
@@ -278,7 +278,7 @@ const RT = {
    eTelLen:(c,n)=>`A number for ${c} must have ${n} digits (without the country code).`,
    eMail:'Enter your email address.', eMailBad:'This email address doesn’t look right.',
    fix:'Please fill in the fields marked in red.', ready:'The code is ready. Click “Copy code”.',
-   copied:'Copied! Now paste it into Kerio (step 3).', sigCopied:'Signature copied. Paste it with Ctrl+V into the Kerio signature box (without the </> button) or into Outlook → File → Options → Mail → Signatures.', sigFail:'Automatic copy failed. Select the signature in the preview with the mouse and press Ctrl+C.', changed:'You changed your details – click “Generate signature code” again.'}
+   copied:'Copied! Now paste it into Kerio (step 3).', sigCopied:'Signature copied. Paste it with Ctrl+V into the Kerio signature box (without the </> button) or into Outlook → File → Options → Mail → Signatures.', sigFail:'Automatic copy failed. Select the signature in the preview with the mouse and press Ctrl+C.', sigSelect:'The signature is selected – now press Ctrl+C (on Mac: Cmd+C).', changed:'You changed your details – click “Generate signature code” again.'}
 };
 let LANG = '';
 try{ LANG = localStorage.getItem('tucano-lang') || ''; }catch(e){}
@@ -385,20 +385,18 @@ $('f').addEventListener('submit', async e=>{
   $('status').className='status ok'; $('status').textContent=L().ready;
   $('code').scrollIntoView({behavior:'smooth',block:'center'});
 });
-$('copysig').addEventListener('click', async ()=>{
-  /* copiază semnătura exact ca la selectare + Ctrl+C (într-un container fără stilurile paginii) */
+$('copysig').addEventListener('click', ()=>{
+  /* selectează semnătura din previzualizare și o copiază, exact ca selectare cu mouse-ul + Ctrl+C */
   const v = values(), st = $('sigstatus');
   if(!check(v)){ st.className='status'; st.textContent=L().fix; return; }
-  const [w,h] = fit(await dims(v.icon), 90);
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:-10000px;top:0;background:#ffffff';
-  box.innerHTML = build(v, w, h);
-  document.body.appendChild(box);
+  const box = $('prev'), emb = Object.keys(EMB).length > 0;
+  const imgs = [...box.querySelectorAll('img')], keep = imgs.map(i=>i.getAttribute('src'));
+  if(emb) imgs.forEach(i=>{ const k = Object.keys(EMB).find(x=>EMB[x]===i.getAttribute('src')); if(k) i.setAttribute('src', BASE + (k.includes('/') && !k.startsWith('assets/') ? 'collection/' : '') + k); });
   const sel = window.getSelection(), r = document.createRange();
   r.selectNodeContents(box); sel.removeAllRanges(); sel.addRange(r);
   let ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
-  sel.removeAllRanges(); box.remove();
-  st.className = ok ? 'status ok' : 'status'; st.textContent = ok ? L().sigCopied : L().sigFail;
+  if(emb){ sel.removeAllRanges(); imgs.forEach((i,n)=>i.setAttribute('src', keep[n])); }
+  st.className = ok ? 'status ok' : 'status'; st.textContent = ok ? L().sigCopied : L().sigSelect;
 });
 $('copy').addEventListener('click', async ()=>{
   const t = $('code');
