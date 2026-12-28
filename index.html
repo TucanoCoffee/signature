@@ -123,11 +123,11 @@
   </form>
 
   <div class="card">
-    <div class="codehead"><h2 data-i18n="h-prev">Așa va arăta</h2><button class="copy" id="tsig-copysig" type="button" data-i18n="copy-sig">Copiază semnătura</button></div>
+    <div class="codehead"><h2 data-i18n="h-prev">Așa va arăta</h2><button class="copy" id="tsig-copysig" type="button" data-i18n="copy-sig">Copiază pentru Outlook</button></div>
     <div class="prev" id="tsig-prev"></div>
-    <p class="cap" data-i18n="cap">Previzualizarea semnăturii. Butonul „Copiază semnătura” copiază semnătura așa cum o vezi, gata formatată: o lipești direct în Kerio (fără butonul &lt;/&gt;) sau în Outlook → File → Options → Mail → Signatures.</p>
+    <p class="cap" data-i18n="cap">Previzualizarea semnăturii. Butonul „Copiază pentru Outlook” copiază semnătura gata formatată pentru Outlook → File → Options → Mail → Signatures. Pentru Kerio folosește „Copiază cod pentru Kerio” de mai jos și butonul &lt;/&gt;.</p>
     <div class="status" id="tsig-sigstatus" role="status" style="margin:-10px 0 14px"></div>
-    <div class="codehead"><h2 data-i18n="h-code">2. Copiază codul</h2><button class="copy" id="tsig-copy" type="button" disabled data-i18n="copy">Copiază codul</button></div>
+    <div class="codehead"><h2 data-i18n="h-code">2. Copiază codul</h2><button class="copy" id="tsig-copy" type="button" disabled data-i18n="copy">Copiază cod pentru Kerio</button></div>
     <textarea id="tsig-code" readonly placeholder="Codul apare aici după ce apeși „Generează codul semnăturii”." data-i18n-ph="p-code" aria-label="Cod"></textarea>
     <div class="status" id="tsig-status" role="status"></div>
   </div>
@@ -155,15 +155,26 @@
       <figure><img id="tsig-shot2" alt="Kerio"><figcaption data-i18n="fc2">Unde apare semnătura în setări (exemplu).</figcaption></figure>
     </div>
   </div>
+  <p class="tip" data-i18n="k-img"><b>Ca să vezi imaginile în Kerio:</b> Settings → Email → secțiunea <b>Reading</b> → bifează <b>„Display images from other websites”</b> (Afișează imaginile de pe alte site-uri) și salvează. Fără această bifă, Kerio ascunde imaginile din semnătură și din mesajele primite.</p>
   <p class="tip" data-i18n="tip"><b>Ai greșit ceva?</b> Corectează aici, apasă din nou „Generează codul semnăturii” și înlocuiește codul din Kerio cu cel nou.</p>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <h2 data-i18n="h-ol">Folosești Outlook pe calculator?</h2>
+  <ol style="margin:8px 0 0;padding-left:22px">
+    <li data-i18n="o1">Completează datele de mai sus și apasă <b>„Copiază pentru Outlook”</b> (deasupra previzualizării).</li>
+    <li data-i18n="o2">În Outlook: <b>File → Options → Mail → Signatures → New</b>, dă-i un nume (de ex. Tucano) și lipește cu <b>Ctrl+V</b>.</li>
+    <li data-i18n="o3">La <b>New messages</b> și <b>Replies/forwards</b> alege semnătura nouă, apoi <b>OK</b>.</li>
+  </ol>
+  <p class="tip" data-i18n="o-tip"><b>Ca imaginile din semnăturile colegilor să apară automat:</b> click dreapta pe un email primit de la un coleg → <b>Junk → Never Block Sender's Domain</b>. Așa Outlook tratează toate adresele <b>@tucanocoffee.com</b> ca sigure și descarcă imaginile fără să mai întrebe.</p>
 </div></section>
 
 <section class="faq"><div class="wrap">
   <h2 data-i18n="h-faq">Probleme frecvente</h2>
   <details><summary data-i18n="q1">Nu văd imaginile în Kerio</summary><p data-i18n="a1">În Settings → Email, la secțiunea Reading, bifează <b>Display images from other websites</b> (Afișează imaginile de pe alte site-uri) și salvează.</p></details>
   <details><summary data-i18n="q2">Destinatarul nu vede imaginile</summary><p data-i18n="a2">Unele programe (de ex. Outlook) blochează implicit imaginile externe. Destinatarul apasă „Descarcă imaginile” / „Download pictures”. E normal și nu ține de semnătura ta.</p></details>
-  <details><summary data-i18n="q3">Butonul „Copiază codul” nu merge</summary><p data-i18n="a3">Dă click în caseta cu cod, apasă Ctrl+A apoi Ctrl+C (pe Mac: Cmd+A, Cmd+C).</p></details>
-  <details><summary data-i18n="q4">Folosesc Outlook pe calculator, nu webmail</summary><p data-i18n="a4">Semnătura din Kerio webmail apare doar când scrii din webmail. Pentru Outlook: completează datele, apasă „Copiază semnătura” (deasupra previzualizării) și lipește-o (Ctrl+V) în Outlook → File → Options → Mail → Signatures → New.</p></details>
+  <details><summary data-i18n="q3">Butonul „Copiază cod pentru Kerio” nu merge</summary><p data-i18n="a3">Dă click în caseta cu cod, apasă Ctrl+A apoi Ctrl+C (pe Mac: Cmd+A, Cmd+C).</p></details>
+  <details><summary data-i18n="q4">Folosesc Outlook pe calculator, nu webmail</summary><p data-i18n="a4">Semnătura din Kerio webmail apare doar când scrii din webmail. Pentru Outlook: completează datele, apasă „Copiază pentru Outlook” (deasupra previzualizării) și lipește-o (Ctrl+V) în Outlook → File → Options → Mail → Signatures → New.</p></details>
   <p style="margin-top:18px" data-i18n="contact">Întrebări: scrie departamentului de marketing.</p>
 </div></section>
 <div class="foot"><div class="wrap">Tucano Coffee · Love. Peace. Coffee.</div></div>
@@ -244,7 +255,7 @@ const EN = {
  s1:'<b>1</b> Your details', s2:'<b>2</b> Copy the code', s3:'<b>3</b> Paste into Kerio',
  'h-data':'1. Your details', 'l-nume':'Full name', 'p-nume':'John Smith', 'l-functia':'Job title', 'p-functia':'Sales Manager',
  'l-tel':'Phone', 'l-icon':'Icon next to your name', go:'Generate signature code',
- 'h-prev':'Preview', 'copy-sig':'Copy signature', cap:'Signature preview. The “Copy signature” button copies the signature exactly as you see it: paste it straight into Kerio (without the &lt;/&gt; button) or into Outlook → File → Options → Mail → Signatures.', 'h-code':'2. Copy the code', copy:'Copy code',
+ 'h-prev':'Preview', 'copy-sig':'Copy for Outlook', cap:'Signature preview. The “Copy for Outlook” button copies the formatted signature for Outlook → File → Options → Mail → Signatures. For Kerio use “Copy code for Kerio” below and the &lt;/&gt; button.', 'h-code':'2. Copy the code', copy:'Copy code for Kerio',
  'p-code':'The code appears here after you click “Generate signature code”.',
  'h-kerio':'3. Paste the code into Kerio',
  'k-path':'Kerio Connect (webmail) → <b>Settings</b> (top right) → <b>Email</b> → <b>Signature</b> section.',
@@ -255,11 +266,17 @@ const EN = {
  k5:'Click <b>Save</b> at the bottom of the page.', k6:'Send yourself a test email and check your details.',
  fc2:'Where the signature appears in the settings (example).',
  tip:'<b>Made a mistake?</b> Correct it here, click “Generate signature code” again and replace the code in Kerio with the new one.',
+ 'k-img':'<b>To see images in Kerio:</b> Settings → Email → <b>Reading</b> section → tick <b>“Display images from other websites”</b> and save. Without it, Kerio hides the images in your signature and in received messages.',
+ 'h-ol':'Using Outlook on your computer?',
+ o1:'Fill in your details above and click <b>“Copy for Outlook”</b> (above the preview).',
+ o2:'In Outlook: <b>File → Options → Mail → Signatures → New</b>, give it a name (e.g. Tucano) and paste with <b>Ctrl+V</b>.',
+ o3:'Under <b>New messages</b> and <b>Replies/forwards</b> choose the new signature, then <b>OK</b>.',
+ 'o-tip':'<b>To show images in colleagues’ signatures automatically:</b> right-click an email from a colleague → <b>Junk → Never Block Sender’s Domain</b>. Outlook then treats every <b>@tucanocoffee.com</b> address as safe and downloads images without asking.',
  'h-faq':'Common problems',
  q1:'I can’t see the images in Kerio', a1:'In Settings → Email, in the Reading section, tick <b>Display images from other websites</b> and save.',
  q2:'The recipient can’t see the images', a2:'Some email programs (e.g. Outlook) block external images by default. The recipient clicks “Download pictures”. This is normal and has nothing to do with your signature.',
- q3:'The “Copy code” button doesn’t work', a3:'Click inside the code box, press Ctrl+A and then Ctrl+C (on Mac: Cmd+A, Cmd+C).',
- q4:'I use Outlook on my computer, not webmail', a4:'The Kerio webmail signature only appears when you write from webmail. For Outlook: fill in your details, click “Copy signature” (above the preview) and paste it (Ctrl+V) into Outlook → File → Options → Mail → Signatures → New.',
+ q3:'The “Copy code for Kerio” button doesn’t work', a3:'Click inside the code box, press Ctrl+A and then Ctrl+C (on Mac: Cmd+A, Cmd+C).',
+ q4:'I use Outlook on my computer, not webmail', a4:'The Kerio webmail signature only appears when you write from webmail. For Outlook: fill in your details, click “Copy for Outlook” (above the preview) and paste it (Ctrl+V) into Outlook → File → Options → Mail → Signatures → New.',
  contact:'Questions? Contact the marketing department.'
 };
 const RT = {
@@ -269,16 +286,16 @@ const RT = {
    eNume:'Scrie numele și prenumele.', eFunc:'Scrie funcția.', eTel:'Scrie numărul de telefon.',
    eTelLen:(c,n)=>`Numărul pentru ${c} trebuie să aibă ${n} cifre (fără codul țării).`,
    eMail:'Scrie adresa de email.', eMailBad:'Adresa de email nu pare corectă.',
-   fix:'Completează câmpurile marcate cu roșu.', ready:'Codul e gata. Apasă „Copiază codul”.',
-   copied:'Copiat! Acum lipește-l în Kerio (pasul 3).', sigCopied:'Semnătura e copiată. Lipește-o cu Ctrl+V în câmpul de semnătură din Kerio (fără butonul </>) sau în Outlook → File → Options → Mail → Signatures.', sigFail:'Nu s-a putut copia automat. Selectează semnătura din previzualizare cu mouse-ul și apasă Ctrl+C.', sigSelect:'Semnătura e selectată – apasă acum Ctrl+C (pe Mac: Cmd+C).', changed:'Ai modificat datele – apasă din nou „Generează codul semnăturii”.'},
+   fix:'Completează câmpurile marcate cu roșu.', ready:'Codul e gata. Apasă „Copiază cod pentru Kerio”.',
+   copied:'Copiat! Acum lipește-l în Kerio (pasul 3).', sigCopied:'Semnătura e copiată. În Outlook: File → Options → Mail → Signatures → New, apoi Ctrl+V. Pentru Kerio folosește „Copiază cod pentru Kerio” (pasul 2).', sigFail:'Nu s-a putut copia automat. Selectează semnătura din previzualizare cu mouse-ul și apasă Ctrl+C.', sigSelect:'Semnătura e selectată – apasă acum Ctrl+C (pe Mac: Cmd+C).', changed:'Ai modificat datele – apasă din nou „Generează codul semnăturii”.'},
  en:{countries:['Moldova','Romania','Germany','Kyrgyzstan','United Arab Emirates'], cc:'Country code',
    telHint:'Enter the number without the country code. A leading zero is removed automatically.', inSig:'In the signature:',
    phName:'Full Name', phFunc:'Job title',
    eNume:'Enter your full name.', eFunc:'Enter your job title.', eTel:'Enter your phone number.',
    eTelLen:(c,n)=>`A number for ${c} must have ${n} digits (without the country code).`,
    eMail:'Enter your email address.', eMailBad:'This email address doesn’t look right.',
-   fix:'Please fill in the fields marked in red.', ready:'The code is ready. Click “Copy code”.',
-   copied:'Copied! Now paste it into Kerio (step 3).', sigCopied:'Signature copied. Paste it with Ctrl+V into the Kerio signature box (without the </> button) or into Outlook → File → Options → Mail → Signatures.', sigFail:'Automatic copy failed. Select the signature in the preview with the mouse and press Ctrl+C.', sigSelect:'The signature is selected – now press Ctrl+C (on Mac: Cmd+C).', changed:'You changed your details – click “Generate signature code” again.'}
+   fix:'Please fill in the fields marked in red.', ready:'The code is ready. Click “Copy code for Kerio”.',
+   copied:'Copied! Now paste it into Kerio (step 3).', sigCopied:'Signature copied. In Outlook: File → Options → Mail → Signatures → New, then Ctrl+V. For Kerio use “Copy code for Kerio” (step 2).', sigFail:'Automatic copy failed. Select the signature in the preview with the mouse and press Ctrl+C.', sigSelect:'The signature is selected – now press Ctrl+C (on Mac: Cmd+C).', changed:'You changed your details – click “Generate signature code” again.'}
 };
 let LANG = '';
 try{ LANG = localStorage.getItem('tucano-lang') || ''; }catch(e){}
