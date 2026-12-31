@@ -39,6 +39,12 @@
 #tsig input[type=text],#tsig input[type=email],#tsig input[type=tel],#tsig select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--field);color:var(--ink);margin:0;box-shadow:none}
 #tsig input:focus,#tsig select:focus{border-color:var(--yel);outline:none;box-shadow:0 0 0 3px rgba(247,166,0,.35)}
 #tsig input.bad{border-color:var(--red)}
+#tsig label i{font-style:normal;font-weight:400;color:var(--mut)}
+#tsig .mail{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden}
+#tsig .mail:focus-within{border-color:var(--yel);box-shadow:0 0 0 3px rgba(247,166,0,.35)}
+#tsig .mail input[type=text]{border:0;border-radius:0;box-shadow:none!important;flex:0 1 45%;width:45%;min-width:0}
+#tsig .mail .dom{flex:1 0 auto;display:flex;align-items:center;padding:0 14px;background:#efeae2;color:#222;font-size:18px;font-weight:700;white-space:nowrap;user-select:none;border-left:1.5px solid var(--line)}
+#tsig .mail:has(input.bad){border-color:var(--red)}
 #tsig .phone{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px}
 #tsig .hint{font-size:13px;color:var(--mut);margin-top:4px}
 #tsig .hint b{color:var(--ink)}
@@ -115,7 +121,7 @@
     <div class="hint" id="tsig-h-tel"></div>
     <div class="err" id="tsig-e-tel"></div>
     <label for="tsig-email">Email</label>
-    <input type="email" id="tsig-email" autocomplete="email" placeholder="i.popescu@tucanocoffee.com">
+    <div class="mail"><input type="text" id="tsig-email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="i.popescu" data-i18n-ph="p-email"><span class="dom" aria-hidden="true">@tucanocoffee.com</span></div>
     <div class="err" id="tsig-e-email"></div>
     <label id="tsig-lbl-icon" data-i18n="l-icon">Iconița de lângă nume</label>
     <div id="tsig-icons" role="radiogroup" aria-labelledby="tsig-lbl-icon"></div>
@@ -228,6 +234,7 @@ var TSIG_ICONS = [
 <script>
 {
 const BASE = 'https://tucanocoffee.github.io/signature/';
+const DOMAIN = '@tucanocoffee.com';
 const EMB = {};               /* imagini incluse (doar în varianta Claude) */
 const SRC = p => EMB[p] || (BASE + (p.startsWith('assets/') || !p.includes('/') ? '' : 'collection/') + p);
 const $ = id => document.getElementById('tsig-' + id);
@@ -253,7 +260,7 @@ const EN = {
  h1:'Your email signature',
  intro:'Fill in your details, click “Generate signature code”, copy the code and paste it into Kerio. It takes about 3 minutes.',
  s1:'<b>1</b> Your details', s2:'<b>2</b> Copy the code', s3:'<b>3</b> Paste into Kerio',
- 'h-data':'1. Your details', 'l-nume':'Full name', 'p-nume':'John Smith', 'l-functia':'Job title', 'p-functia':'Sales Manager',
+ 'p-email':'j.smith', 'h-data':'1. Your details', 'l-nume':'Full name', 'p-nume':'John Smith', 'l-functia':'Job title', 'p-functia':'Sales Manager',
  'l-tel':'Phone', 'l-icon':'Icon next to your name', go:'Generate signature code',
  'h-prev':'Preview', 'copy-sig':'Copy for Outlook', cap:'Signature preview. The “Copy for Outlook” button copies the formatted signature for Outlook → File → Options → Mail → Signatures. For Kerio use “Copy code for Kerio” below and the &lt;/&gt; button.', 'h-code':'2. Copy the code', copy:'Copy code for Kerio',
  'p-code':'The code appears here after you click “Generate signature code”.',
@@ -285,7 +292,7 @@ const RT = {
    phName:'Nume Prenume', phFunc:'Funcția',
    eNume:'Scrie numele și prenumele.', eFunc:'Scrie funcția.', eTel:'Scrie numărul de telefon.',
    eTelLen:(c,n)=>`Numărul pentru ${c} trebuie să aibă ${n} cifre (fără codul țării).`,
-   eMail:'Scrie adresa de email.', eMailBad:'Adresa de email nu pare corectă.',
+   eMail:'Scrie partea adresei de email dinainte de @.', atHint:'Nu e nevoie de @ – „@tucanocoffee.com” se adaugă automat.', eMailBad:'Folosește doar litere fără diacritice, cifre, punct, cratimă sau _.',
    fix:'Completează câmpurile marcate cu roșu.', ready:'Codul e gata. Apasă „Copiază cod pentru Kerio”.',
    copied:'Copiat! Acum lipește-l în Kerio (pasul 3).', sigCopied:'Semnătura e copiată. În Outlook: File → Options → Mail → Signatures → New, apoi Ctrl+V. Pentru Kerio folosește „Copiază cod pentru Kerio” (pasul 2).', sigFail:'Nu s-a putut copia automat. Selectează semnătura din previzualizare cu mouse-ul și apasă Ctrl+C.', sigSelect:'Semnătura e selectată – apasă acum Ctrl+C (pe Mac: Cmd+C).', changed:'Ai modificat datele – apasă din nou „Generează codul semnăturii”.'},
  en:{countries:['Moldova','Romania','Germany','Kyrgyzstan','United Arab Emirates'], cc:'Country code',
@@ -293,7 +300,7 @@ const RT = {
    phName:'Full Name', phFunc:'Job title',
    eNume:'Enter your full name.', eFunc:'Enter your job title.', eTel:'Enter your phone number.',
    eTelLen:(c,n)=>`A number for ${c} must have ${n} digits (without the country code).`,
-   eMail:'Enter your email address.', eMailBad:'This email address doesn’t look right.',
+   eMail:'Enter the part of your email address before the @.', atHint:'No need for @ – “@tucanocoffee.com” is added automatically.', eMailBad:'Use only letters without accents, digits, dots, hyphens or _.',
    fix:'Please fill in the fields marked in red.', ready:'The code is ready. Click “Copy code for Kerio”.',
    copied:'Copied! Now paste it into Kerio (step 3).', sigCopied:'Signature copied. In Outlook: File → Options → Mail → Signatures → New, then Ctrl+V. For Kerio use “Copy code for Kerio” (step 2).', sigFail:'Automatic copy failed. Select the signature in the preview with the mouse and press Ctrl+C.', sigSelect:'The signature is selected – now press Ctrl+C (on Mac: Cmd+C).', changed:'You changed your details – click “Generate signature code” again.'}
 };
@@ -344,7 +351,7 @@ function build(v, w, h){
 }
 function values(){
   return {nume:clean($('nume').value), functia:clean($('functia').value), tel:telInfo().full, telD:digits(), tara:+$('tara').value,
-    email:$('email').value.replace(/\s/g,'').toLowerCase(), icon:(root.querySelector('input[name=tsig-icon]:checked')||{}).value||(ICONS[0]||[''])[0]};
+    emailLocal:$('email').value.replace(/\s/g,'').toLowerCase(), email:($('email').value.replace(/\s/g,'').toLowerCase() ? $('email').value.replace(/\s/g,'').toLowerCase() + DOMAIN : ''), icon:(root.querySelector('input[name=tsig-icon]:checked')||{}).value||(ICONS[0]||[''])[0]};
 }
 let pv = 0;
 async function preview(){
@@ -361,7 +368,7 @@ async function preview(){
 function check(v){
   const errs = {nume:v.nume?'':L().eNume, functia:v.functia?'':L().eFunc,
     tel:!v.telD?L().eTel:(telInfo().ok?'':L().eTelLen(L().countries[+$('tara').value]||'',telInfo().need)),
-    email:!v.email?L().eMail:(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v.email)?'':L().eMailBad)};
+    email:!v.emailLocal?L().eMail:(/^[a-z0-9][a-z0-9._+-]*$/.test(v.emailLocal)?'':L().eMailBad)};
   for(const k in errs){ $('e-'+k).textContent = errs[k]; $(k).classList.toggle('bad',!!errs[k]); }
   const first = Object.keys(errs).find(k=>errs[k]); if(first) $(first).focus();
   return !first;
@@ -389,6 +396,9 @@ function applyLang(){
 root.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{ LANG=b.dataset.l; try{localStorage.setItem('tucano-lang',LANG)}catch(e){} applyLang(); }));
 
 /* evenimente */
+$('email').addEventListener('input', e=>{ const el=e.target; if(el.value.includes('@')){ el.value = el.value.split('@')[0]; $('e-email').textContent = L().atHint; } });
+$('email').addEventListener('beforeinput', e=>{ if(e.data && e.data.includes('@') && e.inputType!=='insertFromPaste'){ e.preventDefault(); $('e-email').textContent = L().atHint; } });
+$('email').addEventListener('paste', e=>{ const t=(e.clipboardData||window.clipboardData).getData('text'); if(t && t.includes('@')){ e.preventDefault(); const el=e.target; el.value = t.split('@')[0].trim(); el.dispatchEvent(new Event('input',{bubbles:true})); } });
 $('tel').addEventListener('input', e=>{ const el=e.target; if(el.selectionStart===el.value.length) el.value = groups(digits(), tara()[2]); showTel(); });
 $('tara').addEventListener('change', ()=>{ $('tel').value = groups(digits(), tara()[2]); $('tel').placeholder = groups('X'.repeat(tara()[2].reduce((a,b)=>a+b,0)), tara()[2]); showTel(); preview(); });
 $('f').addEventListener('input', ()=>{ preview(); if($('code').value){ $('code').value=''; $('copy').disabled=true; $('status').className='status'; $('status').textContent=L().changed; } });
@@ -425,7 +435,7 @@ $('copy').addEventListener('click', async ()=>{
 /* date salvate */
 try{
   const s = JSON.parse(localStorage.getItem('tucano-semnatura-v2')||'null');
-  if(s){ $('nume').value=s.nume||''; $('functia').value=s.functia||''; $('email').value=s.email||'';
+  if(s){ $('nume').value=s.nume||''; $('functia').value=s.functia||''; $('email').value=String(s.emailLocal||s.email||'').split('@')[0];
     if(Number.isInteger(s.tara)&&TARI[s.tara]) $('tara').value=s.tara;
     $('tel').value=String(s.tel||'');
     const r=[...root.querySelectorAll('input[name=tsig-icon]')].find(x=>x.value===s.icon); if(r) r.checked=true; }
